@@ -1,0 +1,21 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.errorBanner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--danger-subtle);
+  color: var(--danger);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.footerActions {
+  margin-top: 8px;
+}

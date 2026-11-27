@@ -1,0 +1,341 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.errorBanner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--danger-subtle);
+  color: var(--danger);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.noContextBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: 20px 10px;
+}
+
+.noContextText {
+  font-size: 14px;
+  color: var(--foreground-muted);
+  line-height: 1.5;
+}
+
+.noContextLinks {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.contextSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contextModeRow {
+  display: flex;
+  gap: 8px;
+}
+
+.modePill,
+.modePillActive {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid var(--surface-border);
+  background-color: var(--surface-raised);
+  color: var(--foreground-muted);
+  transition: all var(--duration-fast) ease;
+}
+
+.modePill:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.modePillActive {
+  background-color: var(--primary-subtle);
+  border-color: var(--primary-border);
+  color: var(--primary);
+}
+
+.twoCol {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 480px) {
+  .twoCol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.friendHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.inlineActionBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: var(--radius-xs);
+  transition: background-color var(--duration-fast) ease;
+}
+
+.inlineActionBtn:hover {
+  background-color: var(--primary-subtle);
+}
+
+.inlineFriendBox {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--surface-border);
+  background-color: var(--surface-raised);
+}
+
+.helperHint {
+  font-size: 12px;
+  color: var(--foreground-muted);
+}
+
+.offlineHint {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--warning-subtle);
+  color: var(--warning);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.fieldStack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fieldLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.selectField {
+  width: 100%;
+  height: 42px;
+  padding: 0 12px;
+  background-color: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-sm);
+  color: var(--foreground);
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color var(--duration-fast) ease;
+}
+
+.selectField:focus {
+  border-color: var(--input-border-focus);
+}
+
+.splitSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.splitHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.distributeBtn {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--primary);
+  cursor: pointer;
+}
+
+.distributeBtn:hover {
+  text-decoration: underline;
+}
+
+.tabBody {
+  margin-top: 8px;
+}
+
+.allocationOk,
+.allocationWarn {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.allocationOk {
+  background-color: var(--primary-subtle);
+  color: var(--primary);
+  border: 1px solid var(--primary-border);
+}
+
+.allocationWarn {
+  background-color: var(--warning-subtle);
+  color: var(--warning);
+}
+
+.participantsList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 210px;
+  overflow-y: auto;
+}
+
+.participantRow,
+.participantRowActive,
+.inputRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--surface-border-subtle);
+  background-color: var(--surface-raised);
+  width: 100%;
+  text-align: left;
+}
+
+.participantRowActive {
+  border-color: var(--primary-border);
+}
+
+.participantLeft,
+.participantToggleBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  text-align: left;
+  flex: 1;
+}
+
+.checkbox,
+.checkboxChecked {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  border: 1px solid var(--surface-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background-color: var(--surface);
+}
+
+.checkboxChecked {
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+}
+
+.participantName {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pctNameCol {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.pctSubCents {
+  font-size: 11px;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.sharePreview {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--foreground);
+  flex-shrink: 0;
+}
+
+.miniInputWrap {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--input-bg);
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-xs);
+  padding: 0 8px;
+  width: 96px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+.miniInputWrap:focus-within {
+  border-color: var(--input-border-focus);
+}
+
+.miniPrefix,
+.miniSuffix {
+  font-size: 12px;
+  color: var(--foreground-muted);
+  font-weight: 600;
+}
+
+.miniInput {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  outline: none;
+  color: var(--foreground);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: right;
+  padding: 0 4px;
+}
+
+.footerActions {
+  margin-top: 6px;
+}

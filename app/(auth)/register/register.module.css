@@ -1,0 +1,219 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--foreground);
+  letter-spacing: -0.5px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--foreground-muted);
+}
+
+.errorBanner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background-color: var(--danger-subtle);
+  border: 1px solid var(--danger);
+  border-radius: var(--radius-sm);
+  color: var(--danger-foreground);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.errorIcon {
+  color: var(--danger);
+  flex-shrink: 0;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.passwordFieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.eyeBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: var(--foreground-muted);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: var(--radius-xs);
+  transition: color var(--duration-fast) ease;
+}
+
+.eyeBtn:hover {
+  color: var(--foreground);
+}
+
+/* Password Strength Meter */
+.strengthContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.strengthHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.strengthTitle {
+  color: var(--foreground-muted);
+}
+
+.strengthText_weak {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+.strengthText_fair {
+  color: var(--warning);
+  font-weight: 700;
+}
+
+.strengthText_good {
+  color: #3b82f6;
+  font-weight: 700;
+}
+
+.strengthText_strong {
+  color: var(--positive);
+  font-weight: 700;
+}
+
+.strengthBar {
+  height: 4px;
+  width: 100%;
+  background-color: var(--surface-border);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.strengthFill_weak {
+  height: 100%;
+  background-color: var(--danger);
+  transition: width 200ms ease;
+}
+
+.strengthFill_fair {
+  height: 100%;
+  background-color: var(--warning);
+  transition: width 200ms ease;
+}
+
+.strengthFill_good {
+  height: 100%;
+  background-color: #3b82f6;
+  transition: width 200ms ease;
+}
+
+.strengthFill_strong {
+  height: 100%;
+  background-color: var(--positive);
+  transition: width 200ms ease;
+}
+
+/* Password Policy Checklist */
+.policyList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  background-color: var(--surface-raised);
+  border: 1px solid var(--surface-border-subtle);
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+}
+
+.policyItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--foreground-muted);
+  transition: color var(--duration-fast) ease;
+}
+
+.policyItemSuccess {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--positive);
+  font-weight: 600;
+  transition: color var(--duration-fast) ease;
+}
+
+.bullet {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background-color: var(--surface-border);
+  flex-shrink: 0;
+  margin-left: 4px;
+  margin-right: 4px;
+}
+
+.mismatchText {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--danger);
+  margin-top: 6px;
+}
+
+.matchText {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--positive);
+  margin-top: 6px;
+}
+
+.footer {
+  margin-top: 8px;
+  text-align: center;
+}
+
+.footerText {
+  font-size: 14px;
+  color: var(--foreground-muted);
+}
+
+.link {
+  color: var(--primary);
+  font-weight: 600;
+  transition: color var(--duration-fast) ease;
+}
+
+.link:hover {
+  text-decoration: underline;
+}

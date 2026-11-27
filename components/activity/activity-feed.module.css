@@ -1,0 +1,140 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.title {
+  font-size: clamp(22px, 4vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--foreground);
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--foreground-muted);
+  margin-top: 2px;
+}
+
+.filterGroup {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.filterPill,
+.filterPillActive {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--surface-border);
+  transition: all var(--duration-fast) ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.filterPill {
+  background-color: var(--surface);
+  color: var(--foreground-muted);
+}
+
+.filterPill:hover:not(:disabled) {
+  background-color: var(--surface-hover);
+  color: var(--foreground);
+}
+
+.filterPillActive {
+  background-color: var(--primary-subtle);
+  border-color: var(--primary-border);
+  color: var(--primary);
+}
+
+.errorBanner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--danger-subtle);
+  color: var(--danger);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.emptyCard {
+  padding: 40px 20px;
+}
+
+.emptyContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+.emptyIconCircle {
+  width: 54px;
+  height: 54px;
+  border-radius: var(--radius-full);
+  background-color: var(--surface-raised);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.emptyIcon {
+  color: var(--primary);
+}
+
+.emptyTitle {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.emptyDescription {
+  font-size: 14px;
+  color: var(--foreground-muted);
+  line-height: 1.5;
+}
+
+.listSkeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.loadMoreRow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 0 12px 0;
+}
+
+.sentinel {
+  width: 100%;
+  height: 1px;
+}
+
+.endNotice {
+  font-size: 12px;
+  color: var(--foreground-subtle);
+  text-align: center;
+  padding: 8px 0;
+}

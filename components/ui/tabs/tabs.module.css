@@ -1,0 +1,50 @@
+.list {
+  display: flex;
+  align-items: center;
+  background-color: var(--surface-raised);
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--surface-border);
+  gap: 4px;
+}
+
+.trigger {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--foreground-muted);
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs);
+  outline: none;
+  transition:
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease,
+    border-color var(--duration-fast) ease,
+    box-shadow var(--duration-fast) ease;
+  user-select: none;
+  cursor: pointer;
+}
+
+.trigger:hover {
+  color: var(--foreground);
+}
+
+.trigger:focus-visible {
+  box-shadow: 0 0 0 2px var(--primary-border);
+}
+
+.trigger[data-state="active"] {
+  background-color: var(--surface);
+  color: var(--foreground);
+  box-shadow: var(--shadow-sm);
+  border-color: var(--surface-border);
+}
+
+.content {
+  margin-top: 12px;
+  outline: none;
+}

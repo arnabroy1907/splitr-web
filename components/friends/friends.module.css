@@ -1,0 +1,216 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.title {
+  font-size: clamp(22px, 4vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--foreground);
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--foreground-muted);
+  margin-top: 2px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footerActions {
+  margin-top: 8px;
+}
+
+.listWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.errorBanner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background-color: var(--danger-subtle);
+  color: var(--danger);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Empty State */
+.emptyCard {
+  padding: 48px 20px;
+}
+
+.emptyContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+.emptyIconCircle {
+  width: 58px;
+  height: 58px;
+  border-radius: var(--radius-full);
+  background-color: var(--primary-subtle);
+  border: 1px solid var(--primary-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.emptyIcon {
+  color: var(--primary);
+}
+
+.emptyTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.emptyDescription {
+  font-size: 14px;
+  color: var(--foreground-muted);
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+
+/* Friends Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.friendCard {
+  height: 100%;
+}
+
+.friendCardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+}
+
+.friendTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.friendIdentity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.friendMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.friendName {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.friendHandle {
+  font-size: 12px;
+  color: var(--foreground-muted);
+}
+
+.removeBtn {
+  color: var(--foreground-muted);
+  flex-shrink: 0;
+}
+
+.removeBtn:hover {
+  color: var(--danger);
+}
+
+.personaMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--foreground-muted);
+  flex-wrap: wrap;
+}
+
+.cityTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.friendBottom {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--surface-border-subtle);
+}
+
+.balanceActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.balanceLabel {
+  font-size: 12px;
+  color: var(--foreground-muted);
+  font-weight: 600;
+}
+
+.balanceSettled {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--positive);
+}
+
+.balancePositive {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--positive);
+}
+
+.balanceNegative {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--negative);
+}

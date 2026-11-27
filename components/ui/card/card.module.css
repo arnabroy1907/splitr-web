@@ -1,0 +1,36 @@
+.card {
+  background-color: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  transition: all var(--duration-fast) ease;
+}
+
+.interactive {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.interactive:hover {
+  background-color: var(--surface-hover);
+  border-color: var(--foreground-subtle);
+  transform: translateY(-1px);
+}
+
+.interactive:active {
+  transform: translateY(0) scale(0.99);
+}
+
+.header {
+  margin-bottom: 12px;
+}
+
+.title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.content {
+  color: var(--foreground);
+}

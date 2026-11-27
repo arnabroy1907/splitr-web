@@ -1,0 +1,181 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+.selectedLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.spinner {
+  animation: spin 0.8s linear infinite;
+  color: var(--primary);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.clearBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--foreground-muted);
+  padding: 2px;
+  border-radius: var(--radius-xs);
+}
+
+.clearBtn:hover {
+  color: var(--foreground);
+}
+
+.chipsRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px 4px 4px;
+  background-color: var(--primary-subtle);
+  border: 1px solid var(--primary-border);
+  border-radius: var(--radius-full);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.chipAvatar {
+  width: 22px;
+  height: 22px;
+  font-size: 10px;
+}
+
+.chipName {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.chipHandle {
+  color: var(--foreground-muted);
+  font-weight: 500;
+}
+
+.chipRemove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--foreground-muted);
+  border-radius: var(--radius-full);
+  padding: 2px;
+}
+
+.chipRemove:hover {
+  color: var(--danger);
+}
+
+.resultsBox {
+  display: flex;
+  flex-direction: column;
+  max-height: 220px;
+  overflow-y: auto;
+  background-color: var(--surface-raised);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-sm);
+}
+
+.resultRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  width: 100%;
+  text-align: left;
+  border-bottom: 1px solid var(--surface-border-subtle);
+  transition: background-color var(--duration-fast) ease;
+}
+
+.resultRow:last-child {
+  border-bottom: none;
+}
+
+.resultRow:hover {
+  background-color: var(--surface-hover);
+}
+
+.resultLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.shimmerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--surface-border-subtle);
+}
+
+.shimmerRow:last-child {
+  border-bottom: none;
+}
+
+.shimmerMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.resultMeta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.resultName {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.resultSub {
+  font-size: 11px;
+  color: var(--foreground-muted);
+}
+
+.addBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--primary);
+  padding: 4px 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--primary-subtle);
+  flex-shrink: 0;
+}
+
+.emptySearch {
+  padding: 12px 14px;
+  font-size: 12px;
+  color: var(--foreground-muted);
+  text-align: center;
+}

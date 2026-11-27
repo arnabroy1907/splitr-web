@@ -1,0 +1,75 @@
+.navbarWrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--top-nav-height);
+  z-index: 50;
+  background-color: transparent;
+  border-bottom: 1px solid transparent;
+  transition: all var(--duration-normal) cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Scrolled Frosted-Glass State */
+.navbarScrolled {
+  background-color: var(--nav-bg-scrolled);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--nav-border-scrolled);
+  box-shadow: var(--shadow-sm);
+}
+
+.navbarInner {
+  max-width: var(--max-content-width);
+  margin: 0 auto;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+
+.logoRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  user-select: none;
+}
+
+.brandTitle {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--foreground);
+}
+
+.navActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navActions a {
+  display: inline-flex;
+  align-items: center;
+}
+
+@media (max-width: 640px) {
+  .navbarInner {
+    padding: 0 14px;
+  }
+
+  .brandTitle {
+    font-size: 18px;
+  }
+
+  .navActions {
+    gap: 6px;
+  }
+}
+
+@media (max-width: 360px) {
+  .navActions {
+    gap: 4px;
+  }
+}

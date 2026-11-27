@@ -1,0 +1,211 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.title {
+  font-size: clamp(22px, 4vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--foreground);
+}
+
+.subtitle {
+  font-size: 14px;
+  color: var(--foreground-muted);
+  margin-top: 2px;
+}
+
+/* Empty State */
+.emptyCard {
+  padding: 48px 20px;
+}
+
+.emptyContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  max-width: 380px;
+  margin: 0 auto;
+}
+
+.emptyIconCircle {
+  width: 58px;
+  height: 58px;
+  border-radius: var(--radius-full);
+  background-color: var(--primary-subtle);
+  border: 1px solid var(--primary-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.emptyIcon {
+  color: var(--primary);
+}
+
+.emptyTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.emptyDescription {
+  font-size: 14px;
+  color: var(--foreground-muted);
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+
+/* Groups Grid */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.cardLink {
+  display: block;
+  text-decoration: none;
+}
+
+.groupCard {
+  height: 100%;
+}
+
+.groupCardBody {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  height: 100%;
+}
+
+.groupTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.groupIconWrap {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-sm);
+  background-color: var(--primary-subtle);
+  border: 1px solid var(--primary-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.groupIcon {
+  color: var(--primary);
+}
+
+.chevron {
+  color: var(--foreground-subtle);
+  transition:
+    transform var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.cardLink:hover .chevron {
+  transform: translateX(3px);
+  color: var(--primary);
+}
+
+.groupMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+
+.groupName {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.groupDescription {
+  font-size: 13px;
+  color: var(--foreground-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.groupBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid var(--surface-border-subtle);
+}
+
+.avatarStack {
+  display: flex;
+  align-items: center;
+}
+
+.stackedAvatar {
+  margin-left: -8px;
+  border: 2px solid var(--surface);
+  border-radius: var(--radius-full);
+}
+
+.stackedAvatar:first-child {
+  margin-left: 0;
+}
+
+.overflowBadge {
+  margin-left: -6px;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  background-color: var(--surface-raised);
+  border: 2px solid var(--surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--foreground-muted);
+}
+
+.groupStats {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.memberCount {
+  font-size: 12px;
+  color: var(--foreground-muted);
+  font-weight: 600;
+}
+
+.balanceBadge {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--positive);
+}
+
+.balanceBadgeNegative {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--negative);
+}

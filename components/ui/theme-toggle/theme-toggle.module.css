@@ -1,0 +1,38 @@
+.toggleBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  min-height: 36px;
+  max-height: 36px;
+  border-radius: var(--radius-sm);
+  background-color: transparent;
+  border: 1px solid var(--surface-border-subtle);
+  color: var(--foreground-muted);
+  cursor: pointer;
+  transition: all var(--duration-fast) ease;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+.toggleBtn:hover {
+  background-color: var(--surface-hover);
+  color: var(--foreground);
+  border-color: var(--surface-border);
+}
+
+.iconSun {
+  color: #f59e0b;
+  transition: transform var(--duration-normal) ease;
+}
+
+.iconMoon {
+  color: #111827;
+  transition: transform var(--duration-normal) ease;
+}
+
+.toggleBtn:active .iconSun,
+.toggleBtn:active .iconMoon {
+  transform: rotate(45deg);
+}

@@ -1,0 +1,324 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.summaryBannerPositive,
+.summaryBannerNegative,
+.summaryBannerSettled {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--surface-border);
+  flex-wrap: wrap;
+}
+
+.summaryBannerPositive {
+  background-color: var(--primary-subtle);
+  border-color: var(--primary-border);
+}
+
+.summaryBannerNegative {
+  background-color: var(--danger-subtle);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.summaryBannerSettled {
+  background-color: var(--surface);
+}
+
+.summaryLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.summaryIconPositive {
+  color: var(--positive);
+  flex-shrink: 0;
+}
+
+.summaryIconNegative {
+  color: var(--negative);
+  flex-shrink: 0;
+}
+
+.summaryTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.summarySub {
+  font-size: 13px;
+  color: var(--foreground-muted);
+  margin-top: 2px;
+}
+
+.summaryAmountPositive {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--positive);
+}
+
+.summaryAmountNegative {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--negative);
+}
+
+.summaryAmountSettled {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--positive);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sectionHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sectionTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.sectionSubtitle {
+  font-size: 12px;
+  color: var(--foreground-muted);
+}
+
+.settledCard {
+  padding: 28px 20px;
+}
+
+.settledContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.settledIcon {
+  color: var(--positive);
+}
+
+.settledTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.settledDesc {
+  font-size: 13px;
+  color: var(--foreground-muted);
+}
+
+.debtList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.debtCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  border: 1px solid var(--surface-border);
+  flex-wrap: wrap;
+}
+
+.debtParties {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.partyChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.partyName {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.owesBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--foreground-muted);
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--surface-raised);
+}
+
+.debtRight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: auto;
+}
+
+.debtAmount {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--foreground);
+}
+
+.memberList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+
+.memberCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  border: 1px solid var(--surface-border);
+}
+
+.memberIdentity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.memberText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.memberNameRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.memberName {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--foreground);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.youBadge {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: var(--radius-full);
+  background-color: var(--primary-subtle);
+  color: var(--primary);
+}
+
+.memberHandle {
+  font-size: 12px;
+  color: var(--foreground-muted);
+}
+
+.balPositive {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--positive);
+  flex-shrink: 0;
+}
+
+.balNegative {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--negative);
+  flex-shrink: 0;
+}
+
+.balSettled {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--foreground-muted);
+  flex-shrink: 0;
+}
+
+.historyList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.historyRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface);
+  border: 1px solid var(--surface-border);
+  flex-wrap: wrap;
+}
+
+.historyMain {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.historyIconBox {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-xs);
+  background-color: var(--primary-subtle);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.historyText {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.historyMeta {
+  font-size: 12px;
+  color: var(--foreground-muted);
+}
+
+.historyAmount {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--positive);
+}
