@@ -163,3 +163,9 @@ npm run test:unit
 # End-to-end Playwright automation
 npm run test:e2e
 ```
+
+---
+
+## Author
+
+**Arnab Roy** — [LinkedIn](https://www.linkedin.com/in/arnab-roy-1907/)
