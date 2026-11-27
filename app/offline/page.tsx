@@ -259,15 +259,15 @@ export default function OfflinePage() {
           <h1 className="splitr-offline-title">{isBackOnline ? "Reconnecting..." : "You're offline"}</h1>
 
           <p className="splitr-offline-desc">
-            Splitr cannot reach the network right now. Your saved session and any expenses queued while offline stay
-            safe on this device and sync once connectivity returns.
+            You&apos;re not connected to the internet right now. Your account stays signed in, and any expenses added
+            offline are saved safely on this device until you&apos;re back online.
           </p>
 
           {queuedCount > 0 && (
             <div className="splitr-offline-queue-pill" role="status">
               <CloudUpload size={15} aria-hidden="true" />
               <span>
-                {queuedCount} {queuedCount === 1 ? "expense" : "expenses"} queued to sync
+                {queuedCount} {queuedCount === 1 ? "expense" : "expenses"} saved offline
               </span>
             </div>
           )}

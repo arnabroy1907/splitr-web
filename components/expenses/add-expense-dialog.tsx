@@ -12,7 +12,7 @@ import { CurrencyAmountInput } from "@/components/ui/currency-amount-input/curre
 import { DatePicker } from "@/components/ui/date-picker/date-picker"
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs/tabs"
 import { UserSearchPicker } from "@/components/shared/user-search-picker"
-import { getCurrencySymbol } from "@/lib/constants/currencies"
+import { DEFAULT_CURRENCY, getCurrencySymbol } from "@/lib/constants/currencies"
 import { useExpenseStore } from "@/lib/store/use-expense-store"
 import {
   calculateEqualSplit,
@@ -39,6 +39,7 @@ export interface ExpenseContextGroup {
 interface AddExpenseDialogProps {
   currentUser: ProfileSummary
   lockedGroup?: ExpenseContextGroup
+  lockedFriend?: ProfileSummary
   availableGroups?: ExpenseContextGroup[]
   availableFriends?: ProfileSummary[]
   expenseToEdit?: ExpenseWithDetails
@@ -58,6 +59,7 @@ const CATEGORY_LABELS: Record<ExpenseCategory, string> = {
 export function AddExpenseDialog({
   currentUser,
   lockedGroup,
+  lockedFriend,
   availableGroups = [],
   availableFriends = [],
   expenseToEdit,
@@ -67,12 +69,12 @@ export function AddExpenseDialog({
   const router = useRouter()
   const [open, setOpen] = useState(false)
 
-  // Target scope selection (when opened from Dashboard without a lockedGroup)
+  // Target scope selection (when opened from Dashboard without a lockedGroup or lockedFriend)
   const [contextMode, setContextMode] = useState<"group" | "friend">(
-    lockedGroup || availableGroups.length > 0 ? "group" : "friend",
+    lockedFriend ? "friend" : lockedGroup || availableGroups.length > 0 ? "group" : "friend",
   )
   const [selectedGroupId, setSelectedGroupId] = useState<string>(lockedGroup?.id || availableGroups[0]?.id || "")
-  const [selectedFriendId, setSelectedFriendId] = useState<string>(availableFriends[0]?.id || "")
+  const [selectedFriendId, setSelectedFriendId] = useState<string>(lockedFriend?.id || availableFriends[0]?.id || "")
   const [addedFriends, setAddedFriends] = useState<ProfileSummary[]>([])
   const [isAddingNewFriend, setIsAddingNewFriend] = useState(false)
   const [friendSearchQuery, setFriendSearchQuery] = useState("")
@@ -140,20 +142,25 @@ export function AddExpenseDialog({
 
   const activeGroup = useMemo(() => {
     if (lockedGroup) return lockedGroup
+    if (lockedFriend) return null
     if (contextMode === "group") {
       return availableGroups.find(g => g.id === selectedGroupId) || null
     }
     return null
-  }, [lockedGroup, contextMode, availableGroups, selectedGroupId])
+  }, [lockedGroup, lockedFriend, contextMode, availableGroups, selectedGroupId])
 
   const activeFriend = useMemo(() => {
+    if (lockedFriend) return lockedFriend
     if (lockedGroup || contextMode !== "friend") return null
     return mergedFriends.find(f => f.id === selectedFriendId) || null
-  }, [lockedGroup, contextMode, mergedFriends, selectedFriendId])
+  }, [lockedGroup, lockedFriend, contextMode, mergedFriends, selectedFriendId])
 
   const rosterProfiles: ProfileSummary[] = useMemo(() => {
     if (lockedGroup) {
       return lockedGroup.members
+    }
+    if (lockedFriend && !expenseToEdit) {
+      return [currentUser, lockedFriend]
     }
     if (expenseToEdit) {
       const map = new Map<string, ProfileSummary>()
@@ -171,10 +178,12 @@ export function AddExpenseDialog({
       return [currentUser, activeFriend]
     }
     return [currentUser]
-  }, [lockedGroup, expenseToEdit, activeGroup, activeFriend, currentUser])
+  }, [lockedGroup, lockedFriend, expenseToEdit, activeGroup, activeFriend, currentUser])
 
   const defaultUserCurrency =
-    typeof currentUser.metadata?.preferred_currency === "string" ? currentUser.metadata.preferred_currency : "USD"
+    typeof currentUser.metadata?.preferred_currency === "string"
+      ? currentUser.metadata.preferred_currency
+      : DEFAULT_CURRENCY
 
   const initializeForRoster = useCallback(
     (profiles: ProfileSummary[]) => {
@@ -316,7 +325,7 @@ export function AddExpenseDialog({
 
   const hasValidContext = isEditMode
     ? rosterProfiles.length >= 1
-    : lockedGroup
+    : lockedGroup || lockedFriend
       ? true
       : Boolean(activeGroup || activeFriend)
 
@@ -459,7 +468,9 @@ export function AddExpenseDialog({
             ? "Update amount, payer, date, or how this expense is split."
             : lockedGroup
               ? `Split a bill inside ${lockedGroup.name}`
-              : "Log a shared bill with a group or a friend"
+              : lockedFriend
+                ? `Split a direct expense with ${lockedFriend.full_name}`
+                : "Log a shared bill with a group or a friend"
         }
       >
         <form onSubmit={handleSubmit} className={styles.form}>
@@ -471,7 +482,7 @@ export function AddExpenseDialog({
           )}
 
           {/* Target selector when opened from Dashboard in create mode */}
-          {!lockedGroup && !isEditMode && (
+          {!lockedGroup && !lockedFriend && !isEditMode && (
             <div className={styles.contextSection}>
               <div className={styles.contextModeRow}>
                 <button
@@ -797,7 +808,8 @@ export function AddExpenseDialog({
 
           {isOffline && !isEditMode && (
             <div className={styles.offlineHint} role="status">
-              You are offline — saving stores this expense in IndexedDB and syncs automatically when back online.
+              You are offline — saving keeps this expense on your device and syncs automatically when you&apos;re back
+              online.
             </div>
           )}
 

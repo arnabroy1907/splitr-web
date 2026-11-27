@@ -1,24 +1,29 @@
 import { SupabaseClient } from "@supabase/supabase-js"
 import { Database } from "@/types/database"
+import { CurrencyAmount, DEFAULT_CURRENCY, SupportedCurrency } from "@/lib/constants/currencies"
 import { AddFriendDTO, RemoveFriendDTO } from "@/server/dtos/friend.dto"
 import { FriendDAO, FriendWithProfile } from "@/server/daos/friend.dao"
 import { ProfileDAO } from "@/server/daos/profile.dao"
 import { BalanceService } from "@/server/services/balance.service"
 
 export interface FriendBalanceSummary extends FriendWithProfile {
-  netBalanceCents: number // Positive = they owe you, Negative = you owe them
+  netBalances: CurrencyAmount[] // Positive = they owe you, Negative = you owe them
 }
 
 export class FriendService {
-  static async listFriends(supabase: SupabaseClient<Database>, userId: string): Promise<FriendBalanceSummary[]> {
+  static async listFriends(
+    supabase: SupabaseClient<Database>,
+    userId: string,
+    preferredCurrency: SupportedCurrency = DEFAULT_CURRENCY,
+  ): Promise<FriendBalanceSummary[]> {
     const [friends, directBalances] = await Promise.all([
       FriendDAO.getFriendsForUser(supabase, userId),
-      BalanceService.getDirectFriendBalances(supabase, userId),
+      BalanceService.getDirectFriendBalances(supabase, userId, preferredCurrency),
     ])
 
     return friends.map(item => ({
       ...item,
-      netBalanceCents: directBalances.get(item.friend.id) ?? 0,
+      netBalances: directBalances.get(item.friend.id) ?? [],
     }))
   }
 

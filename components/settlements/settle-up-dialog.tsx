@@ -9,6 +9,13 @@ import { Button } from "@/components/ui/button/button"
 import { Input } from "@/components/ui/input/input"
 import { Select } from "@/components/ui/select/select"
 import { formatCents, parseDollarsToCents } from "@/lib/algorithms/split-calculator"
+import {
+  DEFAULT_CURRENCY,
+  getCurrencySymbol,
+  normalizeSupportedCurrency,
+  SUPPORTED_CURRENCY_LIST,
+  SupportedCurrency,
+} from "@/lib/constants/currencies"
 import { recordSettlementAction } from "@/actions/settlement.actions"
 import type { ProfileSummary } from "@/server/daos/profile.dao"
 import styles from "./settle-up-dialog.module.css"
@@ -21,6 +28,7 @@ interface SettleUpDialogProps {
   defaultPayerId?: string
   defaultPayeeId?: string
   defaultAmountCents?: number
+  defaultCurrency?: string
   trigger?: React.ReactNode
 }
 
@@ -32,6 +40,7 @@ export function SettleUpDialog({
   defaultPayerId,
   defaultPayeeId,
   defaultAmountCents,
+  defaultCurrency = DEFAULT_CURRENCY,
   trigger,
 }: SettleUpDialogProps) {
   const router = useRouter()
@@ -40,9 +49,11 @@ export function SettleUpDialog({
   const fallbackPayer =
     defaultPayerId || participants.find(p => p.id === currentUserId)?.id || participants[0]?.id || ""
   const fallbackPayee = defaultPayeeId || participants.find(p => p.id !== fallbackPayer)?.id || ""
+  const normalizedDefaultCurrency = normalizeSupportedCurrency(defaultCurrency)
 
   const [payerId, setPayerId] = useState(fallbackPayer)
   const [payeeId, setPayeeId] = useState(fallbackPayee)
+  const [currency, setCurrency] = useState<SupportedCurrency>(normalizedDefaultCurrency)
   const [amountText, setAmountText] = useState(
     defaultAmountCents && defaultAmountCents > 0 ? (defaultAmountCents / 100).toFixed(2) : "",
   )
@@ -68,6 +79,7 @@ export function SettleUpDialog({
     if (nextOpen) {
       setPayerId(fallbackPayer)
       setPayeeId(fallbackPayee)
+      setCurrency(normalizedDefaultCurrency)
       setAmountText(defaultAmountCents && defaultAmountCents > 0 ? (defaultAmountCents / 100).toFixed(2) : "")
       setNotes("")
       setError(null)
@@ -89,6 +101,15 @@ export function SettleUpDialog({
   const payerProfile = participants.find(p => p.id === payerId)
   const payeeProfile = participants.find(p => p.id === payeeId)
   const parsedAmountCents = parseDollarsToCents(amountText)
+
+  const currencyOptions = useMemo(
+    () =>
+      SUPPORTED_CURRENCY_LIST.map(c => ({
+        value: c.code,
+        label: `${c.symbol.trim()} ${c.code} — ${c.name}`,
+      })),
+    [],
+  )
 
   const handlePayerChange = (nextPayerId: string) => {
     if (nextPayerId === payeeId) {
@@ -123,7 +144,7 @@ export function SettleUpDialog({
       return
     }
     if (!parsedAmountCents || parsedAmountCents <= 0) {
-      setError("Enter a valid payment amount greater than $0.00.")
+      setError(`Enter a valid payment amount greater than ${formatCents(0, currency)}.`)
       return
     }
 
@@ -134,7 +155,7 @@ export function SettleUpDialog({
         payerId,
         payeeId,
         amountCents: parsedAmountCents,
-        currency: "USD",
+        currency,
         notes: notes.trim() || undefined,
       })
 
@@ -199,7 +220,9 @@ export function SettleUpDialog({
                 <ArrowRight size={16} />
               </div>
               <span className={styles.flowAmountPreview}>
-                {parsedAmountCents && parsedAmountCents > 0 ? formatCents(parsedAmountCents) : "$0.00"}
+                {parsedAmountCents && parsedAmountCents > 0
+                  ? formatCents(parsedAmountCents, currency)
+                  : formatCents(0, currency)}
               </span>
             </div>
 
@@ -241,16 +264,25 @@ export function SettleUpDialog({
             />
           </div>
 
-          <Input
-            id="settlement-amount"
-            label="Amount ($)"
-            type="text"
-            inputMode="decimal"
-            placeholder="0.00"
-            value={amountText}
-            onChange={e => setAmountText(e.target.value)}
-            required
-          />
+          <div className={styles.selectGrid}>
+            <Input
+              id="settlement-amount"
+              label={`Amount (${getCurrencySymbol(currency).trim()})`}
+              type="text"
+              inputMode="decimal"
+              placeholder="0.00"
+              value={amountText}
+              onChange={e => setAmountText(e.target.value)}
+              required
+            />
+            <Select
+              id="settlement-currency"
+              label="Currency"
+              value={currency}
+              onValueChange={val => setCurrency(normalizeSupportedCurrency(val))}
+              options={currencyOptions}
+            />
+          </div>
 
           <Input
             id="settlement-notes"

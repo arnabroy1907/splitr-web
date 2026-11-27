@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { SUPPORTED_CURRENCIES } from "@/lib/constants/currencies"
+import { DEFAULT_CURRENCY, SUPPORTED_CURRENCIES } from "@/lib/constants/currencies"
 
 export const EXPENSE_CATEGORIES = [
   "general",
@@ -27,9 +27,9 @@ export const createExpenseSchema = z.object({
   amountCents: z
     .number()
     .int("Amount must be in whole cents")
-    .positive("Amount must be greater than $0.00")
+    .positive("Amount must be greater than zero")
     .max(100_000_000, "Amount exceeds maximum allowed"),
-  currency: z.enum(SUPPORTED_CURRENCIES).optional().default("USD"),
+  currency: z.enum(SUPPORTED_CURRENCIES).optional().default(DEFAULT_CURRENCY),
   paidBy: z.string().uuid("Select who paid for this expense"),
   splitType: z.enum(["EQUAL", "EXACT", "PERCENTAGE"]),
   expenseDate: z
@@ -38,6 +38,7 @@ export const createExpenseSchema = z.object({
     .optional(),
   category: z.enum(EXPENSE_CATEGORIES).optional().default("general"),
   participants: z.array(splitParticipantInputSchema).min(1, "Select at least one participant to split with"),
+  offlineSyncId: z.string().trim().min(1).max(128).optional(),
 })
 
 export const updateExpenseSchema = createExpenseSchema.extend({

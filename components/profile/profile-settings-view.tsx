@@ -8,7 +8,12 @@ import { Button } from "@/components/ui/button/button"
 import { Card, CardContent } from "@/components/ui/card/card"
 import { Input } from "@/components/ui/input/input"
 import { Select } from "@/components/ui/select/select"
-import { SUPPORTED_CURRENCIES, SUPPORTED_CURRENCY_LIST, SupportedCurrency } from "@/lib/constants/currencies"
+import {
+  DEFAULT_CURRENCY,
+  SUPPORTED_CURRENCIES,
+  SUPPORTED_CURRENCY_LIST,
+  SupportedCurrency,
+} from "@/lib/constants/currencies"
 import { changePasswordAction, updateProfileAction } from "@/actions/profile.actions"
 import type { ProfileRow } from "@/server/daos/profile.dao"
 import styles from "./profile-settings.module.css"
@@ -31,7 +36,7 @@ export function ProfileSettingsView({ email, createdAt, profile, groupCount, fri
 
   const initialCurrency = SUPPORTED_CURRENCIES.includes(profile.metadata?.preferred_currency as SupportedCurrency)
     ? (profile.metadata.preferred_currency as SupportedCurrency)
-    : "USD"
+    : DEFAULT_CURRENCY
 
   const [fullName, setFullName] = useState(profile.full_name)
   const [username, setUsername] = useState(profile.username)

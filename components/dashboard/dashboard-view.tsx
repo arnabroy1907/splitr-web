@@ -9,7 +9,7 @@ import { ExpenseList } from "@/components/expenses/expense-list"
 import { ProfileRow, ProfileSummary } from "@/server/daos/profile.dao"
 import type { TimelineActivityItem } from "@/server/services/activity.service"
 import type { DashboardBalanceOverview } from "@/server/services/balance.service"
-import { formatCents } from "@/lib/algorithms/split-calculator"
+import { CurrencyBalanceDisplay } from "@/components/shared/currency-balance-display"
 import styles from "./dashboard-view.module.css"
 
 interface DashboardViewProps {
@@ -77,28 +77,30 @@ export function DashboardView({
             <span className={styles.kpiLabel}>Total Balance</span>
           </CardHeader>
           <CardContent>
-            <div
-              className={
-                balanceOverview.totalBalanceCents > 0
-                  ? styles.kpiValuePositive
-                  : balanceOverview.totalBalanceCents < 0
-                    ? styles.kpiValueNegative
-                    : styles.kpiValueNeutral
-              }
-            >
-              {balanceOverview.totalBalanceCents > 0
-                ? `+${formatCents(balanceOverview.totalBalanceCents)}`
-                : balanceOverview.totalBalanceCents < 0
-                  ? `-${formatCents(Math.abs(balanceOverview.totalBalanceCents))}`
-                  : "$0.00"}
-            </div>
-            <p className={styles.kpiHelper}>
-              {balanceOverview.totalBalanceCents === 0
-                ? "All balances settled across groups & friends"
-                : balanceOverview.totalBalanceCents > 0
-                  ? "Overall, you are owed money"
-                  : "Overall, you owe money"}
-            </p>
+            {(() => {
+              const totalBalances = balanceOverview.totalBalanceByCurrency
+              const primaryBalance = totalBalances[0]
+              return (
+                <>
+                  <CurrencyBalanceDisplay
+                    balances={totalBalances}
+                    fallbackCurrency={balanceOverview.displayCurrency}
+                    variant="kpi"
+                    tone="signed"
+                    maxVisiblePills={3}
+                  />
+                  <p className={styles.kpiHelper}>
+                    {totalBalances.length === 0
+                      ? "All balances settled across groups & friends"
+                      : totalBalances.length > 1
+                        ? `Across ${totalBalances.length} currencies`
+                        : primaryBalance.amountCents > 0
+                          ? "Overall, you are owed money"
+                          : "Overall, you owe money"}
+                  </p>
+                </>
+              )
+            })()}
           </CardContent>
         </Card>
 
@@ -110,7 +112,13 @@ export function DashboardView({
             </div>
           </CardHeader>
           <CardContent>
-            <div className={styles.kpiValuePositive}>{formatCents(balanceOverview.youAreOwedCents)}</div>
+            <CurrencyBalanceDisplay
+              balances={balanceOverview.youAreOwedByCurrency}
+              fallbackCurrency={balanceOverview.displayCurrency}
+              variant="kpi"
+              tone="owed"
+              maxVisiblePills={3}
+            />
             <p className={styles.kpiHelper}>
               {balanceOverview.owedByCount} {balanceOverview.owedByCount === 1 ? "person owes you" : "people owe you"}
             </p>
@@ -125,9 +133,13 @@ export function DashboardView({
             </div>
           </CardHeader>
           <CardContent>
-            <div className={balanceOverview.youOweCents > 0 ? styles.kpiValueNegative : styles.kpiValueNeutral}>
-              {formatCents(balanceOverview.youOweCents)}
-            </div>
+            <CurrencyBalanceDisplay
+              balances={balanceOverview.youOweByCurrency}
+              fallbackCurrency={balanceOverview.displayCurrency}
+              variant="kpi"
+              tone="owe"
+              maxVisiblePills={3}
+            />
             <p className={styles.kpiHelper}>
               You owe {balanceOverview.oweToCount} {balanceOverview.oweToCount === 1 ? "person" : "people"}
             </p>

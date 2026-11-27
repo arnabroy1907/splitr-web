@@ -19,9 +19,10 @@ test("parseDollarsToCents handles valid and edge currency inputs", () => {
 })
 
 test("formatCents formats positive and negative amounts cleanly", () => {
-  assert.equal(formatCents(18000), "$180.00")
-  assert.equal(formatCents(-4500), "-$45.00")
-  assert.equal(formatCents(0), "$0.00")
+  assert.equal(formatCents(18000), "₹180.00")
+  assert.equal(formatCents(-4500), "-₹45.00")
+  assert.equal(formatCents(0), "₹0.00")
+  assert.equal(formatCents(18000, "USD"), "$180.00")
 })
 
 test("calculateEqualSplit distributes $100.00 across 3 people with exact cent sum", () => {

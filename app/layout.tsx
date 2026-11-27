@@ -12,7 +12,10 @@ const manrope = Manrope({
 })
 
 export const metadata: Metadata = {
-  title: "Splitr — Effortless Expense Sharing",
+  title: {
+    default: "Splitr — Effortless Expense Sharing",
+    template: "%s | Splitr",
+  },
   description: "Split expenses, track payments, and stay on top of your shared finances with friends and groups.",
   applicationName: "Splitr",
   icons: {

@@ -4,7 +4,7 @@
  * to eliminate IEEE-754 floating-point precision drift.
  */
 
-import { getCurrencySymbol } from "../constants/currencies"
+import { DEFAULT_CURRENCY, formatGroupedAmountFromCents, getCurrencySymbol } from "../constants/currencies"
 
 export type SplitMode = "EQUAL" | "EXACT" | "PERCENTAGE"
 
@@ -34,7 +34,7 @@ export function parseDollarsToCents(input: string | number): number | null {
     return Math.round(input * 100)
   }
 
-  const trimmed = input.trim().replace(/[$,\s]/g, "")
+  const trimmed = input.trim().replace(/[₹€£¥$,\s]/g, "")
   if (!trimmed || !/^\d+(\.\d{0,2})?$/.test(trimmed)) {
     return null
   }
@@ -47,10 +47,10 @@ export function parseDollarsToCents(input: string | number): number | null {
 }
 
 /**
- * Formats integer cents into a clean currency string (e.g. 1250 -> "$12.50").
+ * Formats integer cents into a clean currency string (e.g. 1250 -> "₹12.50" by default).
  */
-export function formatCents(cents: number, currency = "USD"): string {
-  const absDollars = (Math.abs(cents) / 100).toFixed(2)
+export function formatCents(cents: number, currency: string = DEFAULT_CURRENCY): string {
+  const absDollars = formatGroupedAmountFromCents(cents, currency)
   const symbol = getCurrencySymbol(currency)
   return cents < 0 ? `-${symbol}${absDollars}` : `${symbol}${absDollars}`
 }

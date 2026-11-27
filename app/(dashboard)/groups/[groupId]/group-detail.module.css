@@ -25,10 +25,9 @@
 
 .groupHeader {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: stretch;
   gap: 16px;
-  flex-wrap: wrap;
   padding: 20px;
   background-color: var(--surface);
   border: 1px solid var(--surface-border);
@@ -39,6 +38,7 @@
   display: flex;
   align-items: flex-start;
   gap: 14px;
+  min-width: 0;
 }
 
 .iconWrap {
@@ -118,6 +118,21 @@
   color: var(--foreground-muted);
 }
 
+.inviteInlineBtn {
+  margin-left: 8px;
+  color: var(--foreground-muted);
+  border: 1px dashed var(--surface-border);
+  border-radius: var(--radius-full);
+  padding: 4px 10px;
+  height: 28px;
+  font-size: 12px;
+}
+
+.inviteInlineBtn:hover {
+  color: var(--foreground);
+  border-color: var(--foreground-subtle);
+}
+
 .headerActions {
   display: flex;
   align-items: center;
@@ -125,8 +140,90 @@
   flex-wrap: wrap;
 }
 
+@media (min-width: 640px) {
+  .groupHeader {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .headerInfo {
+    flex: 1;
+  }
+
+  .headerActions {
+    flex-direction: column;
+    align-items: stretch;
+    flex-shrink: 0;
+    gap: 8px;
+    min-width: 156px;
+  }
+}
+
+/* KPI Balance Cards */
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.kpiHeaderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.kpiLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--foreground-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.kpiHelper {
+  font-size: 12px;
+  color: var(--foreground-muted);
+  margin-top: 4px;
+}
+
+.positiveIcon {
+  color: var(--positive);
+}
+
+.negativeIcon {
+  color: var(--negative);
+}
+
 .tabPanel {
   margin-top: 16px;
+}
+
+.membersToolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.membersToolbarCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.membersToolbarTitle {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.membersToolbarSub {
+  font-size: 12px;
+  color: var(--foreground-muted);
 }
 
 .emptyCard {

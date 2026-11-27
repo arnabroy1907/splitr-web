@@ -1,4 +1,5 @@
 import { z } from "zod"
+import { DEFAULT_CURRENCY } from "@/lib/constants/currencies"
 
 export const recordSettlementSchema = z
   .object({
@@ -8,9 +9,9 @@ export const recordSettlementSchema = z
     amountCents: z
       .number()
       .int("Amount must be in whole cents")
-      .positive("Settlement amount must be greater than $0.00")
+      .positive("Settlement amount must be greater than zero")
       .max(100_000_000, "Amount exceeds maximum allowed"),
-    currency: z.string().trim().min(3).max(5).optional().default("USD"),
+    currency: z.string().trim().min(3).max(5).optional().default(DEFAULT_CURRENCY),
     settledAt: z.string().optional(),
     notes: z.string().trim().max(300, "Notes cannot exceed 300 characters").optional(),
   })

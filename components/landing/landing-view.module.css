@@ -152,6 +152,20 @@
   flex-wrap: wrap;
 }
 
+.heroHighlights {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--foreground-muted);
+}
+
+.dotSep {
+  color: var(--foreground-subtle);
+}
+
 /* Right: Hero Floating Glassmorphic Product Preview */
 .heroVisualWrapper {
   position: relative;
@@ -419,7 +433,7 @@
 
 .featuresGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
   width: 100%;
 }
@@ -480,6 +494,227 @@
   line-height: 1.6;
 }
 
+/* Visual Showcase Section */
+.showcaseSection,
+.stepsSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 36px;
+  width: 100%;
+}
+
+.showcaseGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .showcaseGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.showcaseCard {
+  background-color: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+}
+
+.showcaseBody {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+}
+
+.showcaseTagRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.showcaseTag {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--primary);
+  background-color: var(--primary-subtle);
+  border: 1px solid var(--primary-border);
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+}
+
+.showcaseMetric {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--foreground-muted);
+}
+
+.showcaseTitle {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--foreground);
+}
+
+.showcaseDesc {
+  font-size: 14px;
+  color: var(--foreground-muted);
+  line-height: 1.55;
+}
+
+.compareBox {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-raised);
+  border: 1px solid var(--surface-border-subtle);
+}
+
+.compareRowMuted {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 12px;
+  color: var(--foreground-muted);
+}
+
+.compareArrow {
+  color: var(--primary);
+  display: flex;
+  justify-content: center;
+}
+
+.compareRowHighlight {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background-color: var(--primary-subtle);
+  border: 1px solid var(--primary-border);
+  font-size: 13px;
+  color: var(--foreground);
+}
+
+.compareRowHighlight strong {
+  color: var(--positive);
+  font-variant-numeric: tabular-nums;
+}
+
+.miniKpiCard {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-raised);
+  border: 1px solid var(--surface-border-subtle);
+}
+
+.miniKpiLabel {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--foreground-muted);
+}
+
+.miniKpiHero {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--positive);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.5px;
+}
+
+.miniPillRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.miniPillPos,
+.miniPillNeg,
+.miniPillNeutral {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: var(--radius-full);
+  font-variant-numeric: tabular-nums;
+}
+
+.miniPillPos {
+  color: var(--positive);
+  background-color: var(--primary-subtle);
+  border: 1px solid var(--primary-border);
+}
+
+.miniPillNeg {
+  color: var(--negative);
+  background-color: var(--danger-subtle);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+.miniPillNeutral {
+  color: var(--foreground-muted);
+  background-color: var(--surface);
+  border: 1px solid var(--surface-border);
+}
+
+/* 3-Step Workflow Section */
+.stepsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .stepsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.stepCard {
+  padding: 24px;
+  border-radius: var(--radius-md);
+  background-color: var(--surface);
+  border: 1px solid var(--surface-border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stepNum {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  color: var(--primary);
+}
+
+.stepTitle {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--foreground);
+}
+
+.stepDesc {
+  font-size: 14px;
+  color: var(--foreground-muted);
+  line-height: 1.55;
+}
+
 /* Bottom CTA Banner */
 .ctaBanner {
   display: flex;
@@ -493,6 +728,14 @@
   border: 1px solid var(--surface-border);
   width: 100%;
   max-width: 820px;
+}
+
+.ctaButtonRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .ctaTitle {
@@ -627,6 +870,10 @@
     align-items: center;
     text-align: center;
     gap: 20px;
+  }
+
+  .heroHighlights {
+    justify-content: center;
   }
 
   .heroTitle {

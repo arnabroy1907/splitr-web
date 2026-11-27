@@ -1,5 +1,6 @@
 import { SupabaseClient } from "@supabase/supabase-js"
 import { Database, ProfileMetadata } from "@/types/database"
+import { DEFAULT_CURRENCY } from "@/lib/constants/currencies"
 import { ProfileDAO, ProfileRow } from "@/server/daos/profile.dao"
 import { ChangePasswordDTO, UpdateProfileDTO } from "@/server/dtos/profile.dto"
 
@@ -29,7 +30,7 @@ export class ProfileService {
 
     const nextMetadata: ProfileMetadata = {
       ...(existing.metadata || {}),
-      preferred_currency: dto.preferredCurrency || "USD",
+      preferred_currency: dto.preferredCurrency || DEFAULT_CURRENCY,
     }
 
     const cleanCity = (dto.city || "").trim()

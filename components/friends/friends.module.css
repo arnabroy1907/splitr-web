@@ -178,39 +178,114 @@
 .friendBottom {
   margin-top: auto;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  flex-direction: column;
+  gap: 12px;
   padding-top: 12px;
   border-top: 1px solid var(--surface-border-subtle);
 }
 
-.balanceActions {
+.balanceSummaryRow {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.balanceSummaryRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  text-align: right;
 }
 
 .balanceLabel {
   font-size: 12px;
   color: var(--foreground-muted);
   font-weight: 600;
+  padding-top: 2px;
 }
 
 .balanceSettled {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
-  color: var(--positive);
+  color: var(--foreground-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 .balancePositive {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--positive);
+  font-variant-numeric: tabular-nums;
 }
 
 .balanceNegative {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--negative);
+  font-variant-numeric: tabular-nums;
+}
+
+.moreCurrenciesToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--foreground-muted);
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: color var(--duration-fast) ease;
+}
+
+.moreCurrenciesToggle:hover {
+  color: var(--foreground);
+}
+
+.currencyBreakdownList {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--surface-border-subtle);
+}
+
+.currencyBreakdownRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.currencyCodeLabel {
+  font-weight: 600;
+  color: var(--foreground-muted);
+}
+
+.currencyAmountPositive {
+  font-weight: 600;
+  color: var(--positive);
+  font-variant-numeric: tabular-nums;
+}
+
+.currencyAmountNegative {
+  font-weight: 600;
+  color: var(--negative);
+  font-variant-numeric: tabular-nums;
+}
+
+.cardActionsRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cardActionBtn {
+  flex: 1;
 }

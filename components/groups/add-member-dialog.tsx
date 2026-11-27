@@ -13,9 +13,10 @@ import styles from "./group-dialogs.module.css"
 interface AddMemberDialogProps {
   groupId: string
   existingMemberIds: string[]
+  trigger?: React.ReactNode
 }
 
-export function AddMemberDialog({ groupId, existingMemberIds }: AddMemberDialogProps) {
+export function AddMemberDialog({ groupId, existingMemberIds, trigger }: AddMemberDialogProps) {
   const router = useRouter()
   const [open, setOpen] = useState(false)
   const [selectedUsers, setSelectedUsers] = useState<ProfileSummary[]>([])
@@ -97,10 +98,12 @@ export function AddMemberDialog({ groupId, existingMemberIds }: AddMemberDialogP
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
-        <Button variant="primary" size="md">
-          <UserPlus size={16} />
-          <span>Invite Member</span>
-        </Button>
+        {trigger || (
+          <Button variant="secondary" size="md">
+            <UserPlus size={16} />
+            <span>Invite Member</span>
+          </Button>
+        )}
       </DialogTrigger>
 
       <DialogContent

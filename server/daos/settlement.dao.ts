@@ -15,6 +15,7 @@ export interface SettlementLedgerRow {
   payer_id: string
   payee_id: string
   amount_cents: number
+  currency: string
 }
 
 const FALLBACK_PROFILE = (id: string): ProfileSummary => ({
@@ -131,7 +132,7 @@ export class SettlementDAO {
   ): Promise<SettlementLedgerRow[]> {
     const { data, error } = await supabase
       .from("settlements")
-      .select("group_id, payer_id, payee_id, amount_cents")
+      .select("group_id, payer_id, payee_id, amount_cents, currency")
       .eq("group_id", groupId)
 
     if (error) {
@@ -142,7 +143,9 @@ export class SettlementDAO {
   }
 
   static async getAllAccessibleSettlementLedgers(supabase: SupabaseClient<Database>): Promise<SettlementLedgerRow[]> {
-    const { data, error } = await supabase.from("settlements").select("group_id, payer_id, payee_id, amount_cents")
+    const { data, error } = await supabase
+      .from("settlements")
+      .select("group_id, payer_id, payee_id, amount_cents, currency")
 
     if (error) {
       throw new Error(`SettlementDAO.getAllAccessibleSettlementLedgers failed: ${error.message}`)

@@ -8,11 +8,15 @@ import { Button } from "@/components/ui/button/button"
 import { formatCents } from "@/lib/algorithms/split-calculator"
 import { createExpenseAction } from "@/actions/expense.actions"
 import {
+  claimOfflineExpenseForSync,
+  hasRecentlySyncedOfflineId,
   listOfflineExpenses,
+  markOfflineIdSynced,
   OFFLINE_QUEUE_EVENT,
   QueuedOfflineExpense,
   removeOfflineExpense,
   updateOfflineExpenseError,
+  withOfflineSyncLock,
 } from "@/lib/offline/expense-queue"
 import styles from "./offline-sync-banner.module.css"
 
@@ -34,27 +38,45 @@ export function OfflineSyncBanner({ currentUserId }: OfflineSyncBannerProps) {
 
   const syncAll = useCallback(async () => {
     if (syncingRef.current || (typeof navigator !== "undefined" && !navigator.onLine)) return
-    const pending = await listOfflineExpenses(currentUserId)
-    if (pending.length === 0) return
 
     syncingRef.current = true
     setIsSyncing(true)
-    let syncedAny = false
 
     try {
-      for (const item of pending) {
-        try {
-          const res = await createExpenseAction(item.payload)
-          if (res.success) {
+      const syncedAny = await withOfflineSyncLock(async () => {
+        const pending = await listOfflineExpenses(currentUserId)
+        if (pending.length === 0) return false
+
+        let didSync = false
+        for (const item of pending) {
+          if (hasRecentlySyncedOfflineId(item.id)) {
             await removeOfflineExpense(item.id)
-            syncedAny = true
-          } else {
-            await updateOfflineExpenseError(item.id, res.error || "Could not sync expense.")
+            didSync = true
+            continue
           }
-        } catch {
-          await updateOfflineExpenseError(item.id, "Network error while syncing.")
+
+          const claimed = await claimOfflineExpenseForSync(item.id)
+          if (!claimed) continue
+
+          try {
+            const res = await createExpenseAction({
+              ...claimed.payload,
+              offlineSyncId: claimed.id,
+            })
+            if (res.success) {
+              markOfflineIdSynced(claimed.id)
+              await removeOfflineExpense(claimed.id)
+              didSync = true
+            } else {
+              await updateOfflineExpenseError(claimed.id, res.error || "Could not sync expense.")
+            }
+          } catch {
+            await updateOfflineExpenseError(claimed.id, "Network error while syncing.")
+          }
         }
-      }
+        return didSync
+      })
+
       await refreshQueue()
       if (syncedAny) {
         router.refresh()
@@ -126,14 +148,14 @@ export function OfflineSyncBanner({ currentUserId }: OfflineSyncBannerProps) {
             <div className={styles.title}>
               {isOffline
                 ? "You are offline"
-                : `${queuedItems.length} offline ${queuedItems.length === 1 ? "expense" : "expenses"} queued`}
+                : `${queuedItems.length} offline ${queuedItems.length === 1 ? "expense" : "expenses"} ready to sync`}
             </div>
             <div className={styles.subtitle}>
               {isOffline
                 ? queuedItems.length > 0
-                  ? `${queuedItems.length} draft ${queuedItems.length === 1 ? "is" : "are"} queued locally and will sync automatically when you reconnect.`
-                  : "Expenses saved right now will be queued in IndexedDB and synced automatically when connectivity returns."
-                : "Connection restored. Sync your queued drafts to update balances."}
+                  ? `${queuedItems.length} ${queuedItems.length === 1 ? "expense is" : "expenses are"} saved on this device and will sync automatically when you're back online.`
+                  : "Any expenses you add right now will be saved on this device and synced automatically once you're back online."
+                : "You're back online. Sync your saved expenses now to update balances."}
             </div>
           </div>
         </div>

@@ -1,6 +1,5 @@
 "use client"
 
-import React from "react"
 import * as AvatarPrimitive from "@radix-ui/react-avatar"
 import clsx from "clsx"
 import styles from "./avatar.module.css"
@@ -14,7 +13,7 @@ export interface AvatarProps {
 }
 
 export function Avatar({ src, alt = "User avatar", fallbackText = "?", size = "md", className }: AvatarProps) {
-  // Extract initials if given full name (e.g. "Arnab Roy" -> "AR")
+  // Extract initials if given full name (e.g. "John Doe" -> "JD")
   const initials =
     fallbackText
       .split(" ")

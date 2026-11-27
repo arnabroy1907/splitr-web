@@ -1,6 +1,6 @@
 import { z } from "zod"
 import { passwordPolicySchema } from "@/server/dtos/auth.dto"
-import { SUPPORTED_CURRENCIES, type SupportedCurrency } from "@/lib/constants/currencies"
+import { DEFAULT_CURRENCY, SUPPORTED_CURRENCIES, type SupportedCurrency } from "@/lib/constants/currencies"
 
 export { SUPPORTED_CURRENCIES, type SupportedCurrency }
 
@@ -19,7 +19,7 @@ export const updateProfileSchema = z.object({
     .regex(/^[a-z0-9_]+$/, "Username may only contain lowercase letters, numbers, and underscores"),
   city: z.string().trim().max(60, "City cannot exceed 60 characters").optional().default(""),
   occupation: z.string().trim().max(60, "Occupation cannot exceed 60 characters").optional().default(""),
-  preferredCurrency: z.enum(SUPPORTED_CURRENCIES).optional().default("USD"),
+  preferredCurrency: z.enum(SUPPORTED_CURRENCIES).optional().default(DEFAULT_CURRENCY),
   bio: z.string().trim().max(240, "Bio cannot exceed 240 characters").optional().default(""),
 })
 

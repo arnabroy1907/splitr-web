@@ -23,6 +23,7 @@ export interface RawExpenseLedger {
   id: string
   group_id: string | null
   paid_by: string
+  currency: string
   expense_splits: { user_id: string; amount_owed_cents: number }[] | null
 }
 
@@ -238,7 +239,7 @@ export class ExpenseDAO {
   ): Promise<RawExpenseLedger[]> {
     const { data, error } = await supabase
       .from("expenses")
-      .select("id, group_id, paid_by, expense_splits(user_id, amount_owed_cents)")
+      .select("id, group_id, paid_by, currency, expense_splits(user_id, amount_owed_cents)")
       .eq("group_id", groupId)
 
     if (error) {
@@ -251,7 +252,7 @@ export class ExpenseDAO {
   static async getAllAccessibleExpenseLedgers(supabase: SupabaseClient<Database>): Promise<RawExpenseLedger[]> {
     const { data, error } = await supabase
       .from("expenses")
-      .select("id, group_id, paid_by, expense_splits(user_id, amount_owed_cents)")
+      .select("id, group_id, paid_by, currency, expense_splits(user_id, amount_owed_cents)")
 
     if (error) {
       throw new Error(`ExpenseDAO.getAllAccessibleExpenseLedgers failed: ${error.message}`)
@@ -263,7 +264,7 @@ export class ExpenseDAO {
   static async getDirectAccessibleExpenseLedgers(supabase: SupabaseClient<Database>): Promise<RawExpenseLedger[]> {
     const { data, error } = await supabase
       .from("expenses")
-      .select("id, group_id, paid_by, expense_splits(user_id, amount_owed_cents)")
+      .select("id, group_id, paid_by, currency, expense_splits(user_id, amount_owed_cents)")
       .is("group_id", null)
 
     if (error) {
@@ -271,5 +272,71 @@ export class ExpenseDAO {
     }
 
     return (data || []) as unknown as RawExpenseLedger[]
+  }
+
+  /**
+   * Finds a recently committed expense matching an offline sync retry payload
+   * so dropped network responses during reconnect do not insert duplicate rows.
+   */
+  static async findRecentMatchingExpense(
+    supabase: SupabaseClient<Database>,
+    input: {
+      createdBy: string
+      groupId: string | null
+      description: string
+      amountCents: number
+      currency: string
+      paidBy: string
+      splitType: Database["public"]["Tables"]["expenses"]["Row"]["split_type"]
+      expenseDate: string
+      category: string
+      splits: { user_id: string; amount_owed_cents: number }[]
+      windowMinutes?: number
+    },
+  ): Promise<string | null> {
+    const sinceIso = new Date(Date.now() - (input.windowMinutes ?? 15) * 60 * 1000).toISOString()
+
+    let query = supabase
+      .from("expenses")
+      .select("id, expense_splits(user_id, amount_owed_cents)")
+      .eq("created_by", input.createdBy)
+      .eq("description", input.description)
+      .eq("amount_cents", input.amountCents)
+      .eq("currency", input.currency)
+      .eq("paid_by", input.paidBy)
+      .eq("split_type", input.splitType)
+      .eq("expense_date", input.expenseDate)
+      .eq("category", input.category)
+      .gte("created_at", sinceIso)
+      .order("created_at", { ascending: false })
+      .limit(5)
+
+    query = input.groupId ? query.eq("group_id", input.groupId) : query.is("group_id", null)
+
+    const { data, error } = await query
+    if (error || !data) {
+      return null
+    }
+
+    const expectedSplits = [...input.splits]
+      .map(s => `${s.user_id}:${s.amount_owed_cents}`)
+      .sort()
+      .join("|")
+
+    for (const candidate of data as unknown as {
+      id: string
+      expense_splits: { user_id: string; amount_owed_cents: number }[] | null
+    }[]) {
+      const candidateSplits = [...(candidate.expense_splits || [])]
+        .map(s => `${s.user_id}:${s.amount_owed_cents}`)
+        .sort()
+        .join("|")
+
+      if (candidateSplits === expectedSplits) {
+        return candidate.id
+      }
+    }
+
+    return null
   }
 }

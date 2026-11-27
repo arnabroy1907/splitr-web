@@ -1,5 +1,6 @@
 import { SupabaseClient } from "@supabase/supabase-js"
 import { Database } from "@/types/database"
+import { DEFAULT_CURRENCY } from "@/lib/constants/currencies"
 import { RecordSettlementDTO } from "@/server/dtos/settlement.dto"
 import { SettlementDAO, SettlementWithDetails } from "@/server/daos/settlement.dao"
 import { GroupDAO } from "@/server/daos/group.dao"
@@ -50,7 +51,7 @@ export class SettlementService {
       payerId: dto.payerId,
       payeeId: dto.payeeId,
       amountCents: dto.amountCents,
-      currency: dto.currency || "USD",
+      currency: dto.currency || DEFAULT_CURRENCY,
       settledAt: dto.settledAt,
       notes: dto.notes?.trim() ? dto.notes.trim() : null,
       createdBy: requestingUserId,

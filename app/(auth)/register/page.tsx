@@ -106,7 +106,7 @@ export default function RegisterPage() {
         <Input
           label="Full Name"
           type="text"
-          placeholder="Arnab Roy"
+          placeholder="John Doe"
           required
           value={fullName}
           onChange={e => setFullName(e.target.value)}

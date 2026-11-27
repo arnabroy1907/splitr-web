@@ -1,4 +1,5 @@
 import React from "react"
+import type { Metadata } from "next"
 import { redirect } from "next/navigation"
 import { getRequestAuthContext } from "@/lib/auth/server-context"
 import { ActivityService } from "@/server/services/activity.service"
@@ -6,6 +7,7 @@ import { GroupService } from "@/server/services/group.service"
 import { ActivityFeedView } from "@/components/activity/activity-feed-view"
 
 export const dynamic = "force-dynamic"
+export const metadata: Metadata = { title: "Activity" }
 
 export default async function ActivityPage() {
   const { supabase, authData } = await getRequestAuthContext()

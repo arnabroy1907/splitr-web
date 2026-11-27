@@ -1,5 +1,7 @@
 # Splitr — Effortless Expense Sharing
 
+**Live App:** [https://splitr.arnabroydevx.com/](https://splitr.arnabroydevx.com/)
+
 **Splitr** is a mobile-first shared expense web app and Progressive Web App (PWA) built for friends, roommates, couples, and travel groups. It replaces messy spreadsheets, chat threads, and mental math with one clear place to track shared bills, see who owes whom, and settle up quickly.
 
 ---

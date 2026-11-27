@@ -76,13 +76,21 @@
   gap: 16px;
 }
 
-.cardLink {
-  display: block;
+.groupCard {
+  position: relative;
+  height: 100%;
+}
+
+.groupTitleLink {
+  color: inherit;
   text-decoration: none;
 }
 
-.groupCard {
-  height: 100%;
+.groupTitleLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
 }
 
 .groupCardBody {
@@ -120,7 +128,7 @@
     color var(--duration-fast) ease;
 }
 
-.cardLink:hover .chevron {
+.groupCard:hover .chevron {
   transform: translateX(3px);
   color: var(--primary);
 }
@@ -147,12 +155,18 @@
   overflow: hidden;
 }
 
+.groupBottomWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--surface-border-subtle);
+}
+
 .groupBottom {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 12px;
-  border-top: 1px solid var(--surface-border-subtle);
 }
 
 .avatarStack {
@@ -208,4 +222,61 @@
   font-size: 11px;
   font-weight: 700;
   color: var(--negative);
+}
+
+.extraCurrencyToggle {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--foreground-muted);
+  background: transparent;
+  border: none;
+  padding: 2px 0;
+  cursor: pointer;
+  transition: color var(--duration-fast) ease;
+}
+
+.extraCurrencyToggle:hover {
+  color: var(--foreground);
+}
+
+.currencyBreakdownList {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--surface-border-subtle);
+}
+
+.currencyBreakdownRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.currencyCodeLabel {
+  font-weight: 600;
+  color: var(--foreground-muted);
+}
+
+.currencyAmountPositive {
+  font-weight: 600;
+  color: var(--positive);
+  font-variant-numeric: tabular-nums;
+}
+
+.currencyAmountNegative {
+  font-weight: 600;
+  color: var(--negative);
+  font-variant-numeric: tabular-nums;
 }

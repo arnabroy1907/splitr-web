@@ -6,7 +6,9 @@ import { Avatar } from "@/components/ui/avatar/avatar"
 import { Button } from "@/components/ui/button/button"
 import { Card, CardContent } from "@/components/ui/card/card"
 import { SettleUpDialog } from "@/components/settlements/settle-up-dialog"
+import { CurrencyBalanceDisplay } from "@/components/shared/currency-balance-display"
 import { formatCents } from "@/lib/algorithms/split-calculator"
+import { getAggregateBalancePolarity } from "@/lib/constants/currencies"
 import type { ProfileSummary } from "@/server/daos/profile.dao"
 import type { GroupBalancesSummary } from "@/server/services/balance.service"
 import type { SettlementWithDetails } from "@/server/daos/settlement.dao"
@@ -29,8 +31,10 @@ export function GroupBalancesPanel({
   balances,
   settlements,
 }: GroupBalancesPanelProps) {
-  const { myNetBalanceCents, simplifiedDebts, memberBalances } = balances
+  const { displayCurrency, myNetBalances, simplifiedDebts, memberBalances } = balances
   const currentMemberIds = new Set(members.map(m => m.id))
+  const myPolarity = getAggregateBalancePolarity(myNetBalances)
+  const hasMyBalances = myNetBalances.length > 0
 
   const displayName = (profile: ProfileSummary) => (profile.id === currentUserId ? "You" : profile.full_name)
 
@@ -39,50 +43,49 @@ export function GroupBalancesPanel({
       {/* Current User Group Balance Banner */}
       <div
         className={
-          myNetBalanceCents > 0
+          myPolarity > 0
             ? styles.summaryBannerPositive
-            : myNetBalanceCents < 0
+            : myPolarity < 0
               ? styles.summaryBannerNegative
               : styles.summaryBannerSettled
         }
       >
         <div className={styles.summaryLeft}>
-          {myNetBalanceCents > 0 ? (
+          {myPolarity > 0 ? (
             <ArrowDownLeft size={20} className={styles.summaryIconPositive} />
-          ) : myNetBalanceCents < 0 ? (
+          ) : myPolarity < 0 ? (
             <ArrowUpRight size={20} className={styles.summaryIconNegative} />
           ) : (
             <CheckCircle2 size={20} className={styles.summaryIconPositive} />
           )}
           <div>
             <div className={styles.summaryTitle}>
-              {myNetBalanceCents > 0
-                ? "You are owed overall"
-                : myNetBalanceCents < 0
-                  ? "You owe overall"
-                  : "You are settled up"}
+              {!hasMyBalances
+                ? "You are settled up"
+                : myPolarity > 0
+                  ? "You are owed overall"
+                  : myPolarity < 0
+                    ? "You owe overall"
+                    : "Multi-currency group balance"}
             </div>
             <div className={styles.summarySub}>
-              {myNetBalanceCents > 0
-                ? `Your net position across all expenses in ${groupName}`
-                : myNetBalanceCents < 0
-                  ? `Record a payment below to settle your share in ${groupName}`
-                  : `No outstanding balance for you in ${groupName}`}
+              {!hasMyBalances
+                ? `No outstanding balance for you in ${groupName}`
+                : myPolarity > 0
+                  ? `Your net position across all expenses in ${groupName}`
+                  : `Record a payment below to settle your share in ${groupName}`}
             </div>
           </div>
         </div>
 
-        <span
-          className={
-            myNetBalanceCents > 0
-              ? styles.summaryAmountPositive
-              : myNetBalanceCents < 0
-                ? styles.summaryAmountNegative
-                : styles.summaryAmountSettled
-          }
-        >
-          {myNetBalanceCents === 0 ? "$0.00" : formatCents(Math.abs(myNetBalanceCents))}
-        </span>
+        <CurrencyBalanceDisplay
+          balances={myNetBalances}
+          fallbackCurrency={displayCurrency}
+          variant="banner"
+          tone={myPolarity === 0 ? "signed" : myPolarity > 0 ? "owed" : "owe"}
+          align="right"
+          maxVisiblePills={3}
+        />
       </div>
 
       {/* Simplified Debt Payments */}
@@ -126,7 +129,7 @@ export function GroupBalancesPanel({
                 </div>
 
                 <div className={styles.debtRight}>
-                  <span className={styles.debtAmount}>{formatCents(debt.amountCents)}</span>
+                  <span className={styles.debtAmount}>{formatCents(debt.amountCents, debt.currency)}</span>
                   {currentMemberIds.has(debt.from.id) && currentMemberIds.has(debt.to.id) && (
                     <SettleUpDialog
                       currentUserId={currentUserId}
@@ -136,6 +139,7 @@ export function GroupBalancesPanel({
                       defaultPayerId={debt.from.id}
                       defaultPayeeId={debt.to.id}
                       defaultAmountCents={debt.amountCents}
+                      defaultCurrency={debt.currency}
                       trigger={
                         <Button variant="primary" size="sm">
                           <HandCoins size={14} />
@@ -172,21 +176,15 @@ export function GroupBalancesPanel({
                 </div>
               </div>
 
-              <span
-                className={
-                  item.netBalanceCents > 0
-                    ? styles.balPositive
-                    : item.netBalanceCents < 0
-                      ? styles.balNegative
-                      : styles.balSettled
-                }
-              >
-                {item.netBalanceCents > 0
-                  ? `+${formatCents(item.netBalanceCents)}`
-                  : item.netBalanceCents < 0
-                    ? `-${formatCents(Math.abs(item.netBalanceCents))}`
-                    : "Settled"}
-              </span>
+              <CurrencyBalanceDisplay
+                balances={item.netBalances}
+                fallbackCurrency={displayCurrency}
+                variant="member"
+                tone="signed"
+                align="right"
+                maxVisiblePills={2}
+                emptyLabel="Settled"
+              />
             </div>
           ))}
         </div>

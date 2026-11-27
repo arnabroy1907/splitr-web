@@ -2,7 +2,7 @@
 
 import { create } from "zustand"
 import { SplitMode, parseDollarsToCents } from "@/lib/algorithms/split-calculator"
-import { normalizeSupportedCurrency, type SupportedCurrency } from "@/lib/constants/currencies"
+import { DEFAULT_CURRENCY, normalizeSupportedCurrency, type SupportedCurrency } from "@/lib/constants/currencies"
 import { ExpenseCategory } from "@/server/dtos/expense.dto"
 import type { ExpenseWithDetails } from "@/server/daos/expense.dao"
 
@@ -58,7 +58,7 @@ function buildEvenPercentages(participantIds: string[]): Record<string, string> 
 const INITIAL_STATE = {
   description: "",
   amountText: "",
-  currency: "USD" as SupportedCurrency,
+  currency: DEFAULT_CURRENCY as SupportedCurrency,
   category: "general" as ExpenseCategory,
   expenseDate: getTodayIso(),
   paidById: "",
@@ -71,7 +71,7 @@ const INITIAL_STATE = {
 export const useExpenseStore = create<ExpenseStoreState>((set, get) => ({
   ...INITIAL_STATE,
 
-  initDraft: (participantIds, defaultPayerId, defaultCurrency = "USD") => {
+  initDraft: (participantIds, defaultPayerId, defaultCurrency = DEFAULT_CURRENCY) => {
     set({
       ...INITIAL_STATE,
       currency: normalizeSupportedCurrency(defaultCurrency),

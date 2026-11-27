@@ -1,4 +1,5 @@
 import React from "react"
+import type { Metadata } from "next"
 import { redirect } from "next/navigation"
 import { getRequestAuthContext } from "@/lib/auth/server-context"
 import { ProfileDAO, ProfileRow } from "@/server/daos/profile.dao"
@@ -7,6 +8,7 @@ import { FriendDAO } from "@/server/daos/friend.dao"
 import { ProfileSettingsView } from "@/components/profile/profile-settings-view"
 
 export const dynamic = "force-dynamic"
+export const metadata: Metadata = { title: "Profile" }
 
 export default async function ProfilePage() {
   const { supabase, authData } = await getRequestAuthContext()

@@ -6,11 +6,14 @@ import {
   calculatePercentageSplit,
   CalculatedSplit,
 } from "@/lib/algorithms/split-calculator"
+import { DEFAULT_CURRENCY } from "@/lib/constants/currencies"
 import { CreateExpenseDTO, DeleteExpenseDTO, UpdateExpenseDTO } from "@/server/dtos/expense.dto"
 import { ExpenseDAO, ExpenseWithDetails } from "@/server/daos/expense.dao"
 import { GroupDAO } from "@/server/daos/group.dao"
 
 export class ExpenseService {
+  private static inFlightOfflineSyncs = new Map<string, Promise<{ expenseId: string }>>()
+
   /**
    * Shared validation and split computation for both creating and updating expenses.
    */
@@ -75,33 +78,78 @@ export class ExpenseService {
   /**
    * Validates permissions & participants, computes cent-accurate splits,
    * and atomically creates the expense and its child splits.
+   * For offline sync retries (`offlineSyncId`), deduplicates in-flight calls and
+   * recently committed matching rows to guarantee at-most-once creation.
    */
   static async createExpense(
     supabase: SupabaseClient<Database>,
     requestingUserId: string,
     dto: CreateExpenseDTO,
   ): Promise<{ expenseId: string }> {
-    const groupId = dto.groupId ?? null
-    const calculated = await this.validateAndComputeSplits(supabase, requestingUserId, groupId, dto, "log")
-    const today = new Date().toISOString().slice(0, 10)
+    const syncKey = dto.offlineSyncId ? `${requestingUserId}:${dto.offlineSyncId}` : null
+    if (syncKey) {
+      const activePromise = this.inFlightOfflineSyncs.get(syncKey)
+      if (activePromise) {
+        return activePromise
+      }
+    }
 
-    const expenseId = await ExpenseDAO.createExpenseAtomic(supabase, {
-      groupId,
-      description: dto.description.trim(),
-      amountCents: dto.amountCents,
-      currency: dto.currency || "USD",
-      paidBy: dto.paidBy,
-      splitType: dto.splitType,
-      expenseDate: dto.expenseDate || today,
-      category: dto.category || "general",
-      splits: calculated.map(s => ({
+    const executeCreate = async (): Promise<{ expenseId: string }> => {
+      const groupId = dto.groupId ?? null
+      const calculated = await this.validateAndComputeSplits(supabase, requestingUserId, groupId, dto, "log")
+      const today = new Date().toISOString().slice(0, 10)
+      const normalizedDescription = dto.description.trim()
+      const normalizedCurrency = dto.currency || DEFAULT_CURRENCY
+      const normalizedExpenseDate = dto.expenseDate || today
+      const normalizedCategory = dto.category || "general"
+      const normalizedSplits = calculated.map(s => ({
         user_id: s.userId,
         amount_owed_cents: s.amountOwedCents,
         split_value: s.splitValue,
-      })),
-    })
+      }))
 
-    return { expenseId }
+      if (dto.offlineSyncId) {
+        const existingId = await ExpenseDAO.findRecentMatchingExpense(supabase, {
+          createdBy: requestingUserId,
+          groupId,
+          description: normalizedDescription,
+          amountCents: dto.amountCents,
+          currency: normalizedCurrency,
+          paidBy: dto.paidBy,
+          splitType: dto.splitType,
+          expenseDate: normalizedExpenseDate,
+          category: normalizedCategory,
+          splits: normalizedSplits,
+        })
+        if (existingId) {
+          return { expenseId: existingId }
+        }
+      }
+
+      const expenseId = await ExpenseDAO.createExpenseAtomic(supabase, {
+        groupId,
+        description: normalizedDescription,
+        amountCents: dto.amountCents,
+        currency: normalizedCurrency,
+        paidBy: dto.paidBy,
+        splitType: dto.splitType,
+        expenseDate: normalizedExpenseDate,
+        category: normalizedCategory,
+        splits: normalizedSplits,
+      })
+
+      return { expenseId }
+    }
+
+    if (!syncKey) {
+      return executeCreate()
+    }
+
+    const promise = executeCreate().finally(() => {
+      this.inFlightOfflineSyncs.delete(syncKey)
+    })
+    this.inFlightOfflineSyncs.set(syncKey, promise)
+    return promise
   }
 
   /**
@@ -128,7 +176,7 @@ export class ExpenseService {
       expenseId: existing.id,
       description: dto.description.trim(),
       amountCents: dto.amountCents,
-      currency: dto.currency || existing.currency || "USD",
+      currency: dto.currency || existing.currency || DEFAULT_CURRENCY,
       paidBy: dto.paidBy,
       splitType: dto.splitType,
       expenseDate: dto.expenseDate || existing.expense_date,

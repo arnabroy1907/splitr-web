@@ -1,0 +1,146 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.alignRight {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.kpiHeroRow,
+.bannerHeroRow,
+.memberHeroRow,
+.cardBadgeRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.kpiHero {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.bannerHero {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.memberHero {
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.badgePositive,
+.badgeNegative,
+.badgeSettled {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex;
+  align-items: center;
+}
+
+.badgePositive {
+  color: var(--positive);
+  background-color: var(--primary-subtle);
+  border: 1px solid var(--primary-border);
+}
+
+.badgeNegative {
+  color: var(--negative);
+  background-color: var(--danger-subtle);
+  border: 1px solid rgba(239, 68, 68, 0.28);
+}
+
+.badgeSettled {
+  color: var(--foreground-muted);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--surface-border);
+}
+
+.positive {
+  color: var(--positive);
+}
+
+.negative {
+  color: var(--negative);
+}
+
+.neutral {
+  color: var(--foreground);
+}
+
+.settled {
+  color: var(--foreground-muted);
+}
+
+.pillRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.alignRight .pillRow {
+  justify-content: flex-end;
+}
+
+.pillPositive,
+.pillNegative,
+.pillNeutral {
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.pillPositive {
+  color: var(--positive);
+  background-color: var(--primary-subtle);
+  border: 1px solid var(--primary-border);
+}
+
+.pillNegative {
+  color: var(--negative);
+  background-color: var(--danger-subtle);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+}
+
+.pillNeutral {
+  color: var(--foreground-muted);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--surface-border);
+}
+
+.moreButton {
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) ease,
+    color var(--duration-fast) ease;
+}
+
+.moreButton:hover {
+  color: var(--foreground);
+  border-color: var(--foreground-subtle);
+}
